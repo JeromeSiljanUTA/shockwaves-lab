@@ -20,7 +20,9 @@
       "options": {
         "showTime": true,
         "sortOrder": "Descending",
-        "wrapLogMessage": true
+        "wrapLogMessage": false,
+        "enableLogDetails": false,
+        "dedupStrategy": "none"
       },
       "targets": [
         {
@@ -50,7 +52,9 @@
       "options": {
         "showTime": true,
         "sortOrder": "Descending",
-        "wrapLogMessage": true
+        "wrapLogMessage": false,
+        "enableLogDetails": false,
+        "dedupStrategy": "none"
       },
       "targets": [
         {
@@ -80,7 +84,9 @@
       "options": {
         "showTime": true,
         "sortOrder": "Descending",
-        "wrapLogMessage": true
+        "wrapLogMessage": false,
+        "enableLogDetails": false,
+        "dedupStrategy": "none"
       },
       "targets": [
         {
@@ -136,7 +142,7 @@
       "type": "timeseries"
     }
   ],
-  "refresh": "30s",
+  "refresh": "",
   "schemaVersion": 39,
   "tags": [
     "nginx",
@@ -146,7 +152,7 @@
     "list": []
   },
   "time": {
-    "from": "now-24h",
+    "from": "now-6h",
     "to": "now"
   },
   "timepicker": {},

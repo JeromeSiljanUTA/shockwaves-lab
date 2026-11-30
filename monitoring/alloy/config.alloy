@@ -19,7 +19,29 @@ local.file_match "jeromesiljan_error" {
 loki.source.file "jeromesiljan_access" {
 	targets       = local.file_match.jeromesiljan_access.targets
 	tail_from_end = true
-	forward_to    = [loki.write.default.receiver]
+	forward_to    = [loki.process.jeromesiljan_access.receiver]
+}
+
+// nginx only sets $remote_user after basic auth succeeds, so a non-"-" value
+// means the request was authorized. Label those lines so Loki can keep them
+// far longer than the bot/scan noise (see retention_stream in loki/config.yml).
+loki.process "jeromesiljan_access" {
+	stage.json {
+		expressions = {
+			remote_user = "remote_user",
+		}
+	}
+
+	stage.template {
+		source   = "auth"
+		template = "{{ if and .remote_user (ne .remote_user \"-\") }}success{{ else }}other{{ end }}"
+	}
+
+	stage.labels {
+		values = { auth = "" }
+	}
+
+	forward_to = [loki.write.default.receiver]
 }
 
 loki.source.file "jeromesiljan_error" {

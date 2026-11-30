@@ -8,4 +8,4 @@ datasources:
     url: http://loki:3100
     isDefault: true
     jsonData:
-      maxLines: 1000
+      maxLines: 300
