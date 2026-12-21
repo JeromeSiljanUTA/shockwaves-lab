@@ -34,7 +34,9 @@ services:
       restart: unless-stopped
 
     webserver:
-      image: ghcr.io/paperless-ngx/paperless-ngx:latest
+      # v3 refuses to start unless the DB is at 2.20.15, so this is pinned to
+      # the last v2 release until the v3 upgrade has been done.
+      image: ghcr.io/paperless-ngx/paperless-ngx:2.20.15
       # Run as rootless
       user: "1000"
 
