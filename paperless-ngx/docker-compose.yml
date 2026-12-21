@@ -34,9 +34,10 @@ services:
       restart: unless-stopped
 
     webserver:
-      # v3 refuses to start unless the DB is at 2.20.15, so this is pinned to
-      # the last v2 release until the v3 upgrade has been done.
-      image: ghcr.io/paperless-ngx/paperless-ngx:2.20.15
+      # v3 refused to start until the DB had been migrated by 2.20.15, so this
+      # was pinned there for the upgrade. Do not go back below 2.20.15.
+      # There is no floating major tag (no ':3' on ghcr), so minor is the floor.
+      image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
       # Run as rootless
       user: "1000"
 
