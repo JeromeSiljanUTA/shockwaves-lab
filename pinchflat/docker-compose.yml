@@ -1,0 +1,27 @@
+services:
+    # ------------------------------------------------------------------
+    # Pinchflat — yt-dlp subscription manager (YouTube -> podcast library)
+    # ------------------------------------------------------------------
+    pinchflat:
+      image: ghcr.io/kieraneglin/pinchflat:latest
+
+      ports:
+        - 8945:8945
+
+      environment:
+        - TZ=America/Chicago
+
+      volumes:
+        - ../../volumes/pinchflat/config:/config
+        # Downloaded media. Also mounted into the audiobookshelf container as
+        # /ytpodcasts and added as a second folder on its podcast library.
+        - ../../volumes/pinchflat/downloads:/downloads
+        - /etc/localtime:/etc/localtime:ro
+
+      restart: unless-stopped
+
+      logging:
+        driver: json-file
+        options:
+          max-size: "10m"
+          max-file: "3"

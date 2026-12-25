@@ -8,6 +8,10 @@ services:
       volumes:
         - ../../volumes/audiobookshelf/audiobooks:/audiobooks
         - ../../volumes/audiobookshelf/podcasts:/podcasts
+        # YouTube-sourced shows, written by pinchflat. Add /ytpodcasts as a
+        # second folder on the podcast library; a nested mount would collapse
+        # every channel into one library item.
+        - ../../volumes/pinchflat/downloads:/ytpodcasts
         - ../../volumes/audiobookshelf/metadata:/metadata
         - ../../volumes/audiobookshelf/config:/config
           
